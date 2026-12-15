@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDN Kalibelo - Kec. Gampengrejo, Kab. Kediri</title>
+  <meta name="description" content="Website Resmi SDN Kalibelo, Jl. Sadibei No. 1 Kalibelo, Kecamatan Gampengrejo, Kabupaten Kediri, Jawa Timur." />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#1e3a8a',
+              900: '#172554',
+            },
+            accent: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* Offset scroll agar judul section tidak tertutup header sticky */
+    section[id] {
+      scroll-margin-top: 76px;
+    }
+    /* Animasi halus untuk modal */
+    .modal-fade {
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-primary-600 selection:text-white">
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo & Nama Sekolah -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <img id="nav-logo" src="" alt="Logo SDN Kalibelo" class="w-10 h-10 md:w-12 md:h-12 object-contain rounded-lg bg-primary-50 p-1 border border-primary-100" />
+          <div class="leading-tight">
+            <span id="nav-nama" class="block text-base md:text-lg font-extrabold text-primary-900 tracking-tight group-hover:text-primary-600 transition">SDN KALIBELO</span>
+            <span id="nav-wilayah" class="block text-[11px] md:text-xs font-medium text-slate-500">Kec. Gampengrejo, Kab. Kediri</span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Navigasi Utama">
+          <a href="#beranda" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-primary-700 hover:bg-primary-50 transition">Beranda</a>
+          <a href="#profil" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-primary-700 hover:bg-primary-50 transition">Profil</a>
+          <a href="#visi" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-primary-700 hover:bg-primary-50 transition">Visi & Misi</a>
+          <a href="#guru" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-primary-700 hover:bg-primary-50 transition">Guru & Tendik</a>
+          <a href="#kegiatan" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-primary-700 hover:bg-primary-50 transition">Berita</a>
+          <a href="#ekskul" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-primary-700 hover:bg-primary-50 transition">Ekskul</a>
+          <a href="#prestasi" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-primary-700 hover:bg-primary-50 transition">Prestasi</a>
+          <a href="#kontak" class="nav-link px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:text-primary-700 hover:bg-primary-50 transition">Kontak</a>
+          <a href="#ppdb" class="ml-2 px-4 py-2 rounded-full text-sm font-bold bg-accent-500 text-slate-900 hover:bg-accent-400 shadow-sm transition">PPDB</a>
+        </nav>
+
+        <!-- Tombol Menu Hamburger (HP & Tablet) -->
+        <button id="menu-toggle" type="button" aria-label="Buka Menu" aria-expanded="false"
+          class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-slate-700 hover:text-primary-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-primary-600 transition">
+          <i id="icon-menu" data-lucide="menu" class="w-6 h-6"></i>
+          <i id="icon-close" data-lucide="x" class="w-6 h-6 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Menu Mobile -->
+    <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-slate-200 shadow-xl">
+      <div class="px-4 pt-3 pb-5 space-y-1 max-h-[80vh] overflow-y-auto">
+        <a href="#beranda" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-primary-50 hover:text-primary-700"><i data-lucide="home" class="w-4 h-4"></i> Beranda</a>
+        <a href="#profil" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-primary-50 hover:text-primary-700"><i data-lucide="school" class="w-4 h-4"></i> Profil Sekolah</a>
+        <a href="#visi" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-primary-50 hover:text-primary-700"><i data-lucide="target" class="w-4 h-4"></i> Visi dan Misi</a>
+        <a href="#guru" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-primary-50 hover:text-primary-700"><i data-lucide="users" class="w-4 h-4"></i> Guru dan Tendik</a>
+        <a href="#kegiatan" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-primary-50 hover:text-primary-700"><i data-lucide="newspaper" class="w-4 h-4"></i> Berita Kegiatan</a>
+        <a href="#ekskul" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-primary-50 hover:text-primary-700"><i data-lucide="sparkles" class="w-4 h-4"></i> Ekstrakurikuler</a>
+        <a href="#prestasi" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-primary-50 hover:text-primary-700"><i data-lucide="trophy" class="w-4 h-4"></i> Prestasi</a>
+        <a href="#kontak" class="mobile-link flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-primary-50 hover:text-primary-700"><i data-lucide="map-pin" class="w-4 h-4"></i> Kontak</a>
+        <div class="pt-2">
+          <a href="#ppdb" class="mobile-link flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl text-sm font-bold bg-accent-500 text-slate-900 hover:bg-accent-400 shadow-sm">
+            <i data-lucide="clipboard-list" class="w-4 h-4"></i> Info PPDB
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-16 md:pt-20">
+
+    <!-- ==================== 1. BERANDA (HERO) ==================== -->
+    <section id="beranda" class="relative min-h-[82vh] md:min-h-[86vh] flex items-center overflow-hidden bg-primary-900">
+      <!-- Background Foto Sekolah -->
+      <img id="hero-bg" src="" alt="Lingkungan SDN Kalibelo" class="absolute inset-0 w-full h-full object-cover object-center opacity-40" />
+      <div class="absolute inset-0 bg-gradient-to-br from-primary-900/95 via-primary-800/85 to-slate-900/80"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 w-full">
+        <div class="max-w-3xl">
+          <span id="hero-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-accent-400 text-xs md:text-sm font-semibold mb-5">
+            <i data-lucide="award" class="w-4 h-4"></i>
+            <span>Selamat Datang di Website Resmi</span>
+          </span>
+          <h1 id="hero-judul" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight">
+            SDN KALIBELO
+          </h1>
+          <p id="hero-slogan" class="mt-4 text-base sm:text-lg md:text-xl text-slate-200 leading-relaxed max-w-2xl"></p>
+
+          <!-- Tombol Aksi -->
+          <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+            <a href="#ppdb" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-accent-500 text-slate-950 font-bold text-sm sm:text-base hover:bg-accent-400 shadow-lg shadow-amber-500/20 transition">
+              <i data-lucide="user-plus" class="w-5 h-5"></i>
+              Info Pendaftaran PPDB
+            </a>
+            <a href="#profil" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-semibold text-sm sm:text-base transition">
+              <i data-lucide="info" class="w-5 h-5"></i>
+              Profil Sekolah
+            </a>
+          </div>
+        </div>
+
+        <!-- Ringkasan Statistik Cepat -->
+        <div id="hero-stats" class="mt-12 md:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PROFIL SEKOLAH ==================== -->
+    <section id="profil" class="py-16 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-primary-600">Mengenal Lebih Dekat</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900">Profil Sekolah</h2>
+          <div class="mt-3 w-16 h-1 bg-accent-500 mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Sambutan Kepala Sekolah -->
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-14">
+          <div class="lg:col-span-4 flex flex-col items-center">
+            <div class="relative w-56 h-64 sm:w-64 sm:h-72 rounded-2xl overflow-hidden shadow-xl border-4 border-white ring-1 ring-slate-200">
+              <img id="kepsek-foto" src="" alt="Kepala Sekolah SDN Kalibelo" class="w-full h-full object-cover" />
+            </div>
+            <div class="mt-4 text-center">
+              <h3 id="kepsek-nama" class="text-lg font-extrabold text-slate-900"></h3>
+              <p class="text-sm font-medium text-primary-600">Kepala Sekolah SDN Kalibelo</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8 bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200/80">
+            <div class="flex items-center gap-2 text-primary-700 font-bold text-sm mb-3">
+              <i data-lucide="quote" class="w-5 h-5 text-accent-500"></i>
+              <span>Sambutan Kepala Sekolah</span>
+            </div>
+            <div id="kepsek-sambutan" class="space-y-3 text-slate-600 text-sm sm:text-base leading-relaxed"></div>
+          </div>
+        </div>
+
+        <!-- Identitas Sekolah -->
+        <div class="bg-primary-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg">
+          <h3 class="text-lg sm:text-xl font-bold mb-5 flex items-center gap-2">
+            <i data-lucide="building-2" class="w-5 h-5 text-accent-400"></i>
+            Identitas Satuan Pendidikan
+          </h3>
+          <div id="identitas-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. VISI DAN MISI ==================== -->
+    <section id="visi" class="py-16 md:py-24 bg-slate-50 border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-primary-600">Arah & Tujuan</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900">Visi dan Misi</h2>
+          <div class="mt-3 w-16 h-1 bg-accent-500 mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6 lg:gap-8">
+          <!-- Kartu Visi -->
+          <div class="lg:col-span-5 bg-gradient-to-br from-primary-800 to-primary-900 text-white rounded-2xl p-7 sm:p-9 shadow-lg flex flex-col justify-center">
+            <div class="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center mb-5">
+              <i data-lucide="eye" class="w-6 h-6 text-accent-400"></i>
+            </div>
+            <h3 class="text-xl font-extrabold uppercase tracking-wide text-accent-400 mb-3">Visi Sekolah</h3>
+            <p id="teks-visi" class="text-lg sm:text-xl font-semibold leading-relaxed text-white"></p>
+          </div>
+
+          <!-- Kartu Misi -->
+          <div class="lg:col-span-7 bg-white rounded-2xl p-7 sm:p-9 shadow-sm border border-slate-200">
+            <div class="flex items-center gap-3 mb-5">
+              <div class="w-11 h-11 rounded-xl bg-primary-50 text-primary-700 flex items-center justify-center">
+                <i data-lucide="list-checks" class="w-6 h-6"></i>
+              </div>
+              <h3 class="text-xl font-extrabold text-slate-900">Misi Sekolah</h3>
+            </div>
+            <ol id="daftar-misi" class="space-y-3.5 text-slate-600 text-sm sm:text-base"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. GURU DAN TENDIK ==================== -->
+    <section id="guru" class="py-16 md:py-24 bg-white border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-primary-600">Pendidik Profesional</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900">Guru dan Tendik</h2>
+          <div class="mt-3 w-16 h-1 bg-accent-500 mx-auto rounded-full"></div>
+        </div>
+
+        <!-- Grid 2 kolom di HP, 3 di tablet, 4 di desktop -->
+        <div id="grid-guru" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. BERITA KEGIATAN ==================== -->
+    <section id="kegiatan" class="py-16 md:py-24 bg-slate-50 border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-primary-600">Informasi Terbaru</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900">Berita Kegiatan</h2>
+          <div class="mt-3 w-16 h-1 bg-accent-500 mx-auto rounded-full"></div>
+        </div>
+
+        <div id="grid-kegiatan" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. EKSTRAKURIKULER ==================== -->
+    <section id="ekskul" class="py-16 md:py-24 bg-white border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-primary-600">Pengembangan Bakat & Minat</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900">Ekstrakurikuler</h2>
+          <div class="mt-3 w-16 h-1 bg-accent-500 mx-auto rounded-full"></div>
+        </div>
+
+        <div id="grid-ekskul" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. PRESTASI ==================== -->
+    <section id="prestasi" class="py-16 md:py-24 bg-slate-50 border-t border-slate-200/70">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-primary-600">Kebanggaan Sekolah</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900">Prestasi Siswa & Sekolah</h2>
+          <div class="mt-3 w-16 h-1 bg-accent-500 mx-auto rounded-full"></div>
+        </div>
+
+        <div id="grid-prestasi" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. PPDB ==================== -->
+    <section id="ppdb" class="py-16 md:py-24 bg-gradient-to-br from-primary-900 via-primary-800 to-slate-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span id="ppdb-tahun" class="inline-block px-3.5 py-1 rounded-full bg-accent-500/20 text-accent-400 text-xs font-bold uppercase tracking-widest"></span>
+          <h2 class="mt-3 text-2xl sm:text-3xl md:text-4xl font-extrabold">Penerimaan Peserta Didik Baru (PPDB)</h2>
+          <p id="ppdb-deskripsi" class="mt-3 text-slate-300 text-sm sm:text-base"></p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-6 lg:gap-8">
+          <!-- Persyaratan -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-8">
+            <h3 class="text-lg sm:text-xl font-bold text-accent-400 flex items-center gap-2 mb-4">
+              <i data-lucide="file-check-2" class="w-5 h-5"></i>
+              Persyaratan Pendaftaran
+            </h3>
+            <ul id="ppdb-syarat" class="space-y-3 text-sm sm:text-base text-slate-100"></ul>
+          </div>
+
+          <!-- Jadwal & Alur -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg sm:text-xl font-bold text-accent-400 flex items-center gap-2 mb-4">
+                <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+                Jadwal & Alur Pendaftaran
+              </h3>
+              <div id="ppdb-jadwal" class="space-y-3 text-sm sm:text-base text-slate-100"></div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row gap-3">
+              <a id="ppdb-btn-form" href="#" target="_blank" rel="noopener"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-accent-500 text-slate-950 font-bold text-sm hover:bg-accent-400 transition">
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+                Formulir Online
+              </a>
+              <a id="ppdb-btn-wa" href="#" target="_blank" rel="noopener"
+                class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emerald-500 text-white font-bold text-sm hover:bg-emerald-400 transition">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                Hubungi Panitia WA
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. KONTAK ==================== -->
+    <section id="kontak" class="py-16 md:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-primary-600">Hubungi Kami</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900">Kontak & Lokasi</h2>
+          <div class="mt-3 w-16 h-1 bg-accent-500 mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-stretch">
+          <!-- Detail Kontak -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-6 sm:p-8 border border-slate-200 flex flex-col justify-between space-y-6">
+            <div class="space-y-5">
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-primary-100 text-primary-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm">Alamat Sekolah</h3>
+                  <p id="kontak-alamat" class="text-slate-600 text-sm mt-1 leading-relaxed"></p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-primary-100 text-primary-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm">Telepon / WhatsApp</h3>
+                  <a id="kontak-telepon" href="#" class="text-primary-700 font-semibold text-sm mt-1 inline-block hover:underline"></a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-primary-100 text-primary-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm">Email Resmi</h3>
+                  <a id="kontak-email" href="#" class="text-primary-700 font-semibold text-sm mt-1 inline-block hover:underline break-all"></a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-primary-100 text-primary-700 flex items-center justify-center shrink-0">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-900 text-sm">Jam Layanan</h3>
+                  <p id="kontak-jam" class="text-slate-600 text-sm mt-1"></p>
+                </div>
+              </div>
+            </div>
+
+            <a id="kontak-btn-maps" href="#" target="_blank" rel="noopener"
+              class="inline-flex items-center justify-center gap-2 w-full px-5 py-3 rounded-xl bg-primary-700 text-white font-bold text-sm hover:bg-primary-800 transition">
+              <i data-lucide="navigation" class="w-4 h-4"></i>
+              Buka Rute di Google Maps
+            </a>
+          </div>
+
+          <!-- Peta Google Maps -->
+          <div class="lg:col-span-7 rounded-2xl overflow-hidden shadow-md border border-slate-200 min-h-[320px] bg-slate-100">
+            <iframe id="kontak-maps-iframe" title="Peta Lokasi SDN Kalibelo" class="w-full h-full min-h-[340px]" style="border:0;" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-slate-950 text-slate-300 pt-14 pb-8 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+        <!-- Kolom 1: Profil Singkat -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <img id="footer-logo" src="" alt="Logo SDN Kalibelo" class="w-11 h-11 object-contain rounded-lg bg-white p-1" />
+            <div>
+              <h3 id="footer-nama" class="text-lg font-extrabold text-white">SDN KALIBELO</h3>
+              <p class="text-xs text-slate-400">Kec. Gampengrejo, Kab. Kediri</p>
+            </div>
+          </div>
+          <p id="footer-deskripsi" class="text-sm text-slate-400 leading-relaxed max-w-md"></p>
+          <div id="footer-sosmed" class="mt-5 flex items-center gap-3"></div>
+        </div>
+
+        <!-- Kolom 2: Tautan Cepat -->
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Menu Utama</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#beranda" class="hover:text-accent-400 transition">Beranda</a></li>
+            <li><a href="#profil" class="hover:text-accent-400 transition">Profil Sekolah</a></li>
+            <li><a href="#visi" class="hover:text-accent-400 transition">Visi dan Misi</a></li>
+            <li><a href="#guru" class="hover:text-accent-400 transition">Guru dan Tendik</a></li>
+            <li><a href="#kegiatan" class="hover:text-accent-400 transition">Berita Kegiatan</a></li>
+          </ul>
+        </div>
+
+        <!-- Kolom 3: Informasi Lain -->
+        <div>
+          <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Informasi</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#ekskul" class="hover:text-accent-400 transition">Ekstrakurikuler</a></li>
+            <li><a href="#prestasi" class="hover:text-accent-400 transition">Prestasi</a></li>
+            <li><a href="#ppdb" class="hover:text-accent-400 transition">PPDB</a></li>
+            <li><a href="#kontak" class="hover:text-accent-400 transition">Kontak & Lokasi</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>&copy; <span id="tahun-copyright"></span> <span id="footer-copy-nama">SDN Kalibelo</span>. Seluruh hak cipta dilindungi.</p>
+        <p>Jl. Sadibei No. 1 Kalibelo, Kec. Gampengrejo, Kab. Kediri</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DETAIL BERITA ==================== -->
+  <div id="modal-berita" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/75 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button id="tutup-modal" type="button" aria-label="Tutup Berita"
+        class="sticky top-3 float-right mr-3 mt-3 z-10 w-9 h-9 rounded-full bg-slate-900/80 text-white flex items-center justify-center hover:bg-slate-800 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <img id="modal-gambar" src="" alt="Foto Berita" class="w-full h-56 sm:h-72 object-cover" />
+      <div class="p-6 sm:p-8">
+        <div class="flex items-center gap-3 text-xs font-semibold text-primary-600 mb-2">
+          <span id="modal-tanggal"></span>
+          <span>&bull;</span>
+          <span id="modal-kategori"></span>
+        </div>
+        <h3 id="modal-judul" class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-4"></h3>
+        <div id="modal-isi" class="space-y-3 text-slate-600 text-sm sm:text-base leading-relaxed"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tombol Kembali ke Atas -->
+  <a href="#beranda" id="btn-top" aria-label="Kembali ke atas"
+    class="fixed bottom-5 right-5 z-40 hidden w-11 h-11 rounded-full bg-primary-700 text-white shadow-lg items-center justify-center hover:bg-primary-800 transition">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </a>
+
+  <!-- =========================================================================
+       PUSAT PENGATURAN DATA WEBSITE SDN KALIBELO
+       Ubah teks, foto, guru, berita, ekskul, prestasi, dan PPDB HANYA di sini!
+       ========================================================================= -->
+  <script>
+    const DATA_SEKOLAH = {
+      // 1. IDENTITAS DASAR
+      nama: "SDN KALIBELO",
+      wilayah: "Kec. Gampengrejo, Kab. Kediri",
+      alamat: "Jl. Sadibei No. 1, Desa Kalibelo, Kec. Gampengrejo, Kab. Kediri, Jawa Timur 64182",
+      slogan: "Mewujudkan Peserta Didik yang Berakhlak Mulia, Cerdas, Kreatif, Berprestasi, dan Peduli Lingkungan.",
+      deskripsiFooter: "Sekolah Dasar Negeri Kalibelo berkomitmen menyelenggarakan pendidikan dasar yang menyenangkan, inklusif, dan berkarakter di Kecamatan Gampengrejo, Kabupaten Kediri.",
+      // Ganti dengan file lokal di folder GitHub Anda, misal: "img/logo.png"
+      logo: "https://ui-avatars.com/api/?name=SDN+K&background=1e40af&color=ffffff&bold=true&size=128",
+      // Ganti dengan foto gedung sekolah, misal: "img/hero-sekolah.jpg"
+      fotoHero: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1600&q=80",
+
+      // 2. STATISTIK CEPAT DI BERANDA
+      statistik: [
+        { angka: "A", label: "Akreditasi Sekolah", ikon: "shield-check" },
+        { angka: "150+", label: "Peserta Didik", ikon: "graduation-cap" },
+        { angka: "12", label: "Guru & Tendik", ikon: "users" },
+        { angka: "6+", label: "Ekstrakurikuler", ikon: "sparkles" }
+      ],
+
+      // 3. PROFIL & SAMBUTAN KEPALA SEKOLAH
+      kepalaSekolah: {
+        nama: "M. Yatim, S.Pd., M.MPd.",
+        // Ganti dengan foto Kepala Sekolah, misal: "img/kepsek.jpg"
+        foto: "https://ui-avatars.com/api/?name=M+Yatim&background=1e3a8a&color=ffffff&size=400",
+        sambutan: [
+          "Assalamu'alaikum Warahmatullahi Wabarakatuh. Salam sejahtera bagi kita semua.",
+          "Puji syukur kehadirat Allah SWT atas segala rahmat dan karunia-Nya, sehingga website resmi SDN Kalibelo Kecamatan Gampengrejo Kabupaten Kediri dapat hadir sebagai sarana informasi dan komunikasi bagi peserta didik, orang tua, alumni, serta masyarakat luas.",
+          "Kami terus berkomitmen menghadirkan pembelajaran yang mendalam, menyenangkan, serta menumbuhkan karakter profil pelajar Pancasila. Semoga kehadiran website ini membawa manfaat dan mempererat sinergi antara sekolah dan masyarakat."
+        ]
+      },
+      identitas: [
+        { label: "Nama Sekolah", nilai: "SD Negeri Kalibelo" },
+        { label: "NPSN", nilai: "20512141 (Sesuaikan NPSN)" },
+        { label: "Status / Akreditasi", nilai: "Negeri / Terakreditasi A" },
+        { label: "Alamat", nilai: "Jl. Sadibei No. 1, Kalibelo" },
+        { label: "Kecamatan / Kabupaten", nilai: "Gampengrejo / Kab. Kediri" },
+        { label: "Kurikulum", nilai: "Kurikulum Merdeka" }
+      ],
+
+      // 4. VISI DAN MISI
+      visi: "“Terwujudnya peserta didik yang beriman, bertakwa, berakhlak mulia, cerdas, terampil, mandiri, berprestasi, dan berwawasan lingkungan.”",
+      misi: [
+        "Menanamkan nilai-nilai keimanan, ketakwaan, dan budi pekerti luhur dalam kehidupan sehari-hari.",
+        "Melaksanakan pembelajaran yang aktif, kreatif, mendalam, dan menyenangkan berbasis Kurikulum Merdeka.",
+        "Mengembangkan potensi akademik dan non-akademik siswa melalui kegiatan ekstrakurikuler dan pembinaan prestasi.",
+        "Membiasakan budaya hidup bersih, sehat, disiplin, serta peduli terhadap lingkungan sekolah dan masyarakat.",
+        "Membangun kerja sama yang harmonis antara sekolah, orang tua, komite sekolah, dan masyarakat."
+      ],
+
+      // 5. DAFTAR GURU DAN TENDIK (Tambah/edit objek di dalam tanda kurung siku ini)
+      guru: [
+        { nama: "M. Yatim, S.Pd., M.MPd.", jabatan: "Kepala Sekolah", foto: "https://ui-avatars.com/api/?name=M+Yatim&background=1e40af&color=fff&size=300" },
+        { nama: "Nama Guru Kelas 1, S.Pd.", jabatan: "Guru Kelas I", foto: "https://ui-avatars.com/api/?name=Guru+1&background=0f766e&color=fff&size=300" },
+        { nama: "Nama Guru Kelas 2, S.Pd.", jabatan: "Guru Kelas II", foto: "https://ui-avatars.com/api/?name=Guru+2&background=0369a1&color=fff&size=300" },
+        { nama: "Nama Guru Kelas 3, S.Pd.", jabatan: "Guru Kelas III", foto: "https://ui-avatars.com/api/?name=Guru+3&background=4338ca&color=fff&size=300" },
+        { nama: "Nama Guru Kelas 4, S.Pd.", jabatan: "Guru Kelas IV", foto: "https://ui-avatars.com/api/?name=Guru+4&background=b45309&color=fff&size=300" },
+        { nama: "Nama Guru Kelas 5, S.Pd.", jabatan: "Guru Kelas V", foto: "https://ui-avatars.com/api/?name=Guru+5&background=047857&color=fff&size=300" },
+        { nama: "Nama Guru Kelas 6, S.Pd.", jabatan: "Guru Kelas VI", foto: "https://ui-avatars.com/api/?name=Guru+6&background=1d4ed8&color=fff&size=300" },
+        { nama: "Nama Guru PAI, S.Pd.I.", jabatan: "Guru PAI", foto: "https://ui-avatars.com/api/?name=Guru+PAI&background=334155&color=fff&size=300" },
+        { nama: "Nama Guru PJOK, S.Pd.", jabatan: "Guru PJOK", foto: "https://ui-avatars.com/api/?name=Guru+PJOK&background=dc2626&color=fff&size=300" },
+        { nama: "Nama Operator Sekolah", jabatan: "Tenaga Administrasi", foto: "https://ui-avatars.com/api/?name=Operator&background=475569&color=fff&size=300" }
+      ],
+
+      // 6. BERITA KEGIATAN (Berita terbaru letakkan paling atas)
+      kegiatan: [
+        {
+          judul: "Kegiatan Upacara Bendera & Pembinaan Karakter Siswa",
+          tanggal: "12 Januari 2026",
+          kategori: "Kegiatan Rutin",
+          gambar: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
+          ringkasan: "Seluruh siswa dan guru SDN Kalibelo melaksanakan upacara bendera dengan khidmat sebagai wujud penanaman kedisiplinan.",
+          isi: [
+            "SDN Kalibelo rutin melaksanakan upacara bendera setiap hari Senin pagi di halaman sekolah dengan petugas upacara bergilir dari siswa kelas atas.",
+            "Dalam amanatnya, Kepala Sekolah berpesan agar seluruh siswa menjaga kedisiplinan, rajin belajar, saling menghormati, serta menjaga kebersihan lingkungan kelas dan halaman sekolah."
+          ]
+        },
+        {
+          judul: "Pembelajaran Kewirausahaan & Proyek Kreatif Siswa",
+          tanggal: "25 November 2025",
+          kategori: "Kreativitas",
+          gambar: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80",
+          ringkasan: "Melatih kemandirian dan jiwa wirausaha sejak dini melalui praktik langsung pembuatan produk kreatif ramah lingkungan.",
+          isi: [
+            "Melalui program kewirausahaan sekolah, peserta didik SDN Kalibelo diajak belajar berkolaborasi menciptakan produk bermanfaat sekaligus melatih keterampilan komunikasi dan tanggung jawab.",
+            "Kegiatan ini mendapat dukungan penuh dari para guru dan wali murid sebagai bentuk nyata pembelajaran kontekstual."
+          ]
+        },
+        {
+          judul: "Gerakan Jumat Bersih dan Sehat Bersama Warga Sekolah",
+          tanggal: "14 November 2025",
+          kategori: "Lingkungan",
+          gambar: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80",
+          ringkasan: "Senam pagi bersama dilanjutkan kerja bakti membersihkan taman dan ruang kelas agar suasana belajar semakin nyaman.",
+          isi: [
+            "Setiap hari Jumat, keluarga besar SDN Kalibelo mengawali pagi dengan senam bersama untuk menjaga kebugaran jasmani.",
+            "Setelah senam, seluruh siswa bersama wali kelas melaksanakan kerja bakti merawat tanaman sekolah dan memilah sampah di lingkungan sekolah."
+          ]
+        }
+      ],
+
+      // 7. EKSTRAKURIKULER
+      ekskul: [
+        { nama: "Pramuka", jadwal: "Jumat, 14.00 - 15.30 WIB", ikon: "compass", deskripsi: "Membentuk kemandirian, kepemimpinan, kedisiplinan, dan kerja sama tim bagi seluruh peserta didik." },
+        { nama: "Olahraga & Atletik", jadwal: "Rabu, 14.00 - 15.30 WIB", ikon: "dumbbell", deskripsi: "Mengembangkan kebugaran jasmani, sportivitas, serta pembinaan bakat olahraga untuk ajang O2SN." },
+        { nama: "Seni Tari & Musik", jadwal: "Kamis, 14.00 - 15.30 WIB", ikon: "music", deskripsi: "Melestarikan seni budaya daerah sekaligus menumbuhkan rasa percaya diri siswa di atas panggung." },
+        { nama: "BTQ & Keagamaan", jadwal: "Selasa, 13.30 - 15.00 WIB", ikon: "book-open", deskripsi: "Pembinaan baca tulis Al-Qur'an, hafalan surat pendek, dan pembiasaan akhlak mulia." },
+        { nama: "Dokter Kecil & UKS", jadwal: "Sabtu, 09.00 - 10.30 WIB", ikon: "heart-pulse", deskripsi: "Membekali siswa pengetahuan dasar kesehatan, P3K, dan perilaku hidup bersih dan sehat." },
+        { nama: "Literasi & TIK Dasar", jadwal: "Senin, 13.30 - 15.00 WIB", ikon: "laptop", deskripsi: "Mengasah minat baca tulis dan pengenalan teknologi informasi secara positif dan aman." }
+      ],
+
+      // 8. PRESTASI
+      prestasi: [
+        { judul: "Juara 1 Lomba Pramuka Penggalang", tingkat: "Tingkat Kecamatan Gampengrejo", tahun: "2025", kategori: "Non-Akademik" },
+        { judul: "Juara 2 OSN Matematika SD", tingkat: "Tingkat Kecamatan Gampengrejo", tahun: "2025", kategori: "Akademik" },
+        { judul: "Juara 1 Lomba Menyanyi Solo FLS2N", tingkat: "Tingkat Kecamatan Gampengrejo", tahun: "2025", kategori: "Seni & Budaya" },
+        { judul: "Juara 2 O2SN Cabang Atletik Kids", tingkat: "Tingkat Kecamatan Gampengrejo", tahun: "2025", kategori: "Olahraga" },
+        { judul: "Juara 1 Lomba Kebersihan & Adiwiyata", tingkat: "Tingkat Kecamatan", tahun: "2025", kategori: "Lingkungan" },
+        { judul: "Juara 3 Lomba MTQ Pelajar SD", tingkat: "Tingkat Kecamatan Gampengrejo", tahun: "2025", kategori: "Keagamaan" }
+      ],
+
+      // 9. INFORMASI PPDB
+      ppdb: {
+        tahunAjaran: "Tahun Ajaran 2026 / 2027",
+        deskripsi: "Mari bergabung bersama keluarga besar SDN Kalibelo. Pendaftaran mudah, transparan, dan tidak dipungut biaya (GRATIS).",
+        syarat: [
+          "Berusia minimal 6 tahun pada tanggal 1 Juli tahun berjalan (atau 5 tahun 6 bulan dengan rekomendasi psikolog).",
+          "Fotokopi Akta Kelahiran (2 lembar).",
+          "Fotokopi Kartu Keluarga / KK (2 lembar).",
+          "Fotokopi KTP Orang Tua / Wali.",
+          "Pas foto berwarna ukuran 3x4 (2 lembar) dan Ijazah/Surat Keterangan TK (jika ada)."
+        ],
+        jadwal: [
+          { tahap: "Pendaftaran Online / Offline", waktu: "Mei – Juni 2026" },
+          { tahap: "Verifikasi Berkas di Sekolah", waktu: "Senin – Sabtu, 08.00 – 12.00 WIB" },
+          { tahap: "Pengumuman Hasil Seleksi", waktu: "Akhir Juni 2026" },
+          { tahap: "Daftar Ulang & MPLS", waktu: "Juli 2026" }
+        ],
+        linkForm: "https://forms.google.com/", // Ganti dengan link Google Form PPDB Anda
+        waPanitia: "6281234567890" // Format internasional tanpa tanda + (contoh: 62812...)
+      },
+
+      // 10. KONTAK & MEDIA SOSIAL
+      kontak: {
+        teleponTampil: "0812-3456-7890 (Ganti No. Sekolah)",
+        teleponLink: "https://wa.me/6281234567890",
+        email: "sdnegerikalibelo@gmail.com",
+        jamLayanan: "Senin – Kamis: 07.00 – 13.00 WIB | Jumat – Sabtu: 07.00 – 11.30 WIB",
+        linkMaps: "https://maps.google.com/?q=SDN+Kalibelo+Jl.+Sadibei+No.+1+Kalibelo+Gampengrejo+Kediri",
+        embedMaps: "https://maps.google.com/maps?q=SDN%20Kalibelo%20Gampengrejo%20Kediri&t=&z=16&ie=UTF8&iwloc=&output=embed",
+        sosmed: [
+          { nama: "YouTube", ikon: "youtube", link: "https://youtube.com/" },
+          { nama: "Instagram", ikon: "instagram", link: "https://instagram.com/" },
+          { nama: "Facebook", ikon: "facebook", link: "https://facebook.com/" }
+        ]
+      }
+    };
+
+    // ==================== RENDER KONTEN OTOMATIS ====================
+    function renderWebsite() {
+      // Header & Hero
+      document.getElementById("nav-logo").src = DATA_SEKOLAH.logo;
+      document.getElementById("nav-nama").textContent = DATA_SEKOLAH.nama;
+      document.getElementById("nav-wilayah").textContent = DATA_SEKOLAH.wilayah;
+      document.getElementById("hero-bg").src = DATA_SEKOLAH.fotoHero;
+      document.getElementById("hero-judul").textContent = DATA_SEKOLAH.nama;
+      document.getElementById("hero-slogan").textContent = DATA_SEKOLAH.slogan;
+
+      document.getElementById("hero-stats").innerHTML = DATA_SEKOLAH.statistik.map(s => `
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 flex items-center gap-3.5">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-accent-500/20 text-accent-400 flex items-center justify-center shrink-0">
+            <i data-lucide="${s.ikon}" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-extrabold text-white leading-none">${s.angka}</div>
+            <div class="text-xs text-slate-300 mt-1">${s.label}</div>
+          </div>
+        </div>
+      `).join("");
+
+      // Profil & Sambutan
+      document.getElementById("kepsek-foto").src = DATA_SEKOLAH.kepalaSekolah.foto;
+      document.getElementById("kepsek-nama").textContent = DATA_SEKOLAH.kepalaSekolah.nama;
+      document.getElementById("kepsek-sambutan").innerHTML = DATA_SEKOLAH.kepalaSekolah.sambutan
+        .map(p => `<p>${p}</p>`).join("");
+
+      document.getElementById("identitas-grid").innerHTML = DATA_SEKOLAH.identitas.map(item => `
+        <div class="bg-white/10 rounded-xl p-4 border border-white/10">
+          <div class="text-xs text-slate-300">${item.label}</div>
+          <div class="font-bold text-white mt-0.5">${item.nilai}</div>
+        </div>
+      `).join("");
+
+      // Visi & Misi
+      document.getElementById("teks-visi").textContent = DATA_SEKOLAH.visi;
+      document.getElementById("daftar-misi").innerHTML = DATA_SEKOLAH.misi.map((m, i) => `
+        <li class="flex items-start gap-3">
+          <span class="w-6 h-6 rounded-full bg-primary-100 text-primary-700 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+          <span>${m}</span>
+        </li>
+      `).join("");
+
+      // Guru & Tendik
+      document.getElementById("grid-guru").innerHTML = DATA_SEKOLAH.guru.map(g => `
+        <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 hover:shadow-md hover:-translate-y-0.5 transition group">
+          <div class="aspect-square overflow-hidden bg-slate-200">
+            <img src="${g.foto}" alt="${g.nama}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+          </div>
+          <div class="p-3.5 sm:p-4 text-center">
+            <h3 class="font-bold text-slate-900 text-xs sm:text-sm leading-snug">${g.nama}</h3>
+            <p class="text-[11px] sm:text-xs font-medium text-primary-600 mt-1">${g.jabatan}</p>
+          </div>
+        </div>
+      `).join("");
+
+      // Berita Kegiatan
+      document.getElementById("grid-kegiatan").innerHTML = DATA_SEKOLAH.kegiatan.map((b, idx) => `
+        <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="aspect-video overflow-hidden bg-slate-200 relative">
+            <img src="${b.gambar}" alt="${b.judul}" loading="lazy" class="w-full h-full object-cover hover:scale-105 transition duration-300" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-primary-700/90 text-white text-[11px] font-bold">${b.kategori}</span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-1.5 text-xs text-slate-500 mb-2">
+                <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                <span>${b.tanggal}</span>
+              </div>
+              <h3 class="font-bold text-slate-900 text-base leading-snug mb-2">${b.judul}</h3>
+              <p class="text-sm text-slate-600 line-clamp-3">${b.ringkasan}</p>
+            </div>
+            <button type="button" onclick="bukaModalBerita(${idx})"
+              class="mt-4 inline-flex items-center gap-1.5 text-sm font-bold text-primary-700 hover:text-primary-900">
+              Baca Selengkapnya <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      // Ekstrakurikuler
+      document.getElementById("grid-ekskul").innerHTML = DATA_SEKOLAH.ekskul.map(e => `
+        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-primary-300 hover:bg-primary-50/40 transition">
+          <div class="w-12 h-12 rounded-xl bg-primary-100 text-primary-700 flex items-center justify-center mb-4">
+            <i data-lucide="${e.ikon}" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-lg">${e.nama}</h3>
+          <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-accent-600 mt-1 mb-2.5">
+            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+            <span>${e.jadwal}</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">${e.deskripsi}</p>
+        </div>
+      `).join("");
+
+      // Prestasi
+      document.getElementById("grid-prestasi").innerHTML = DATA_SEKOLAH.prestasi.map(p => `
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+            <i data-lucide="trophy" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wide text-primary-700 bg-primary-50 px-2.5 py-0.5 rounded-full mb-1.5">
+              ${p.kategori} &bull; ${p.tahun}
+            </span>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base leading-snug">${p.judul}</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">${p.tingkat}</p>
+          </div>
+        </div>
+      `).join("");
+
+      // PPDB
+      document.getElementById("ppdb-tahun").textContent = DATA_SEKOLAH.ppdb.tahunAjaran;
+      document.getElementById("ppdb-deskripsi").textContent = DATA_SEKOLAH.ppdb.deskripsi;
+      document.getElementById("ppdb-syarat").innerHTML = DATA_SEKOLAH.ppdb.syarat.map(s => `
+        <li class="flex items-start gap-2.5">
+          <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0 mt-0.5"></i>
+          <span>${s}</span>
+        </li>
+      `).join("");
+      document.getElementById("ppdb-jadwal").innerHTML = DATA_SEKOLAH.ppdb.jadwal.map(j => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 bg-white/10 rounded-xl px-4 py-3">
+          <span class="font-semibold text-white">${j.tahap}</span>
+          <span class="text-xs sm:text-sm font-bold text-accent-400">${j.waktu}</span>
+        </div>
+      `).join("");
+      document.getElementById("ppdb-btn-form").href = DATA_SEKOLAH.ppdb.linkForm;
+      document.getElementById("ppdb-btn-wa").href =
+        `https://wa.me/${DATA_SEKOLAH.ppdb.waPanitia}?text=${encodeURIComponent("Halo Panitia PPDB SDN Kalibelo, saya ingin menanyakan informasi pendaftaran siswa baru.")}`;
+
+      // Kontak
+      document.getElementById("kontak-alamat").textContent = DATA_SEKOLAH.alamat;
+      const telEl = document.getElementById("kontak-telepon");
+      telEl.textContent = DATA_SEKOLAH.kontak.teleponTampil;
+      telEl.href = DATA_SEKOLAH.kontak.teleponLink;
+      const mailEl = document.getElementById("kontak-email");
+      mailEl.textContent = DATA_SEKOLAH.kontak.email;
+      mailEl.href = `mailto:${DATA_SEKOLAH.kontak.email}`;
+      document.getElementById("kontak-jam").textContent = DATA_SEKOLAH.kontak.jamLayanan;
+      document.getElementById("kontak-btn-maps").href = DATA_SEKOLAH.kontak.linkMaps;
+      document.getElementById("kontak-maps-iframe").src = DATA_SEKOLAH.kontak.embedMaps;
+
+      // Footer
+      document.getElementById("footer-logo").src = DATA_SEKOLAH.logo;
+      document.getElementById("footer-nama").textContent = DATA_SEKOLAH.nama;
+      document.getElementById("footer-copy-nama").textContent = DATA_SEKOLAH.nama;
+      document.getElementById("footer-deskripsi").textContent = DATA_SEKOLAH.deskripsiFooter;
+      document.getElementById("tahun-copyright").textContent = new Date().getFullYear();
+      document.getElementById("footer-sosmed").innerHTML = DATA_SEKOLAH.kontak.sosmed.map(sm => `
+        <a href="${sm.link}" target="_blank" rel="noopener" aria-label="${sm.nama}"
+          class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-primary-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+          <i data-lucide="${sm.ikon}" class="w-4 h-4"></i>
+        </a>
+      `).join("");
+
+      // Aktifkan seluruh ikon Lucide
+      lucide.createIcons();
+    }
+
+    // ==================== INTERAKSI MENU HP & MODAL ====================
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const iconMenu = document.getElementById("icon-menu");
+    const iconClose = document.getElementById("icon-close");
+
+    function tutupMenuHP() {
+      mobileMenu.classList.add("hidden");
+      iconMenu.classList.remove("hidden");
+      iconClose.classList.add("hidden");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      const terbuka = !mobileMenu.classList.contains("hidden");
+      if (terbuka) {
+        tutupMenuHP();
+      } else {
+        mobileMenu.classList.remove("hidden");
+        iconMenu.classList.add("hidden");
+        iconClose.classList.remove("hidden");
+        menuToggle.setAttribute("aria-expanded", "true");
+      }
+    });
+
+    document.querySelectorAll(".mobile-link").forEach(link => {
+      link.addEventListener("click", tutupMenuHP);
+    });
+
+    // Modal Detail Berita
+    const modalBerita = document.getElementById("modal-berita");
+    window.bukaModalBerita = function(idx) {
+      const b = DATA_SEKOLAH.kegiatan[idx];
+      document.getElementById("modal-gambar").src = b.gambar;
+      document.getElementById("modal-tanggal").textContent = b.tanggal;
+      document.getElementById("modal-kategori").textContent = b.kategori;
+      document.getElementById("modal-judul").textContent = b.judul;
+      document.getElementById("modal-isi").innerHTML = b.isi.map(p => `<p>${p}</p>`).join("");
+      modalBerita.classList.remove("hidden");
+      modalBerita.classList.add("flex");
+      document.body.classList.add("overflow-hidden");
+    };
+
+    function tutupModalBerita() {
+      modalBerita.classList.add("hidden");
+      modalBerita.classList.remove("flex");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    document.getElementById("tutup-modal").addEventListener("click", tutupModalBerita);
+    modalBerita.addEventListener("click", (e) => {
+      if (e.target === modalBerita) tutupModalBerita();
+    });
+
+    // Tombol Kembali ke Atas saat scroll
+    const btnTop = document.getElementById("btn-top");
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 400) {
+        btnTop.classList.remove("hidden");
+        btnTop.classList.add("flex");
+      } else {
+        btnTop.classList.add("hidden");
+        btnTop.classList.remove("flex");
+      }
+    });
+
+    // Jalankan saat halaman selesai dimuat
+    document.addEventListener("DOMContentLoaded", renderWebsite);
+  </script>
+</body>
+</html>
