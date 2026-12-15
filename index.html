@@ -337,7 +337,7 @@
                 </div>
                 <div>
                   <h3 class="font-bold text-slate-900 text-sm">Telepon / WhatsApp</h3>
-                  <a id="kontak-telepon" href="#" class="text-primary-700 font-semibold text-sm mt-1 inline-block hover:underline"></a>
+                  <a id="kontak-telepon" href="#" target="_blank" rel="noopener" class="text-primary-700 font-semibold text-sm mt-1 inline-block hover:underline"></a>
                 </div>
               </div>
 
@@ -416,9 +416,18 @@
         </div>
       </div>
 
-      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-        <p>&copy; <span id="tahun-copyright"></span> <span id="footer-copy-nama">SDN Kalibelo</span>. Seluruh hak cipta dilindungi.</p>
-        <p>Jl. Sadibei No. 1 Kalibelo, Kec. Gampengrejo, Kab. Kediri</p>
+      <!-- Baris Hak Cipta & Pintasan Login Admin -->
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div class="text-center sm:text-left">
+          <p>&copy; <span id="tahun-copyright"></span> <span id="footer-copy-nama">SDN Kalibelo</span>. Seluruh hak cipta dilindungi.</p>
+          <p class="mt-0.5 text-slate-600">Jl. Sadibei No. 1 Kalibelo, Kec. Gampengrejo, Kab. Kediri</p>
+        </div>
+
+        <a id="link-admin-footer" href="#" target="_blank" rel="noopener"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-400 hover:text-accent-400 font-semibold transition">
+          <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          <span>Login Admin</span>
+        </a>
       </div>
     </div>
   </footer>
@@ -449,14 +458,16 @@
     <i data-lucide="arrow-up" class="w-5 h-5"></i>
   </a>
 
-  <!-- ==================== SCRIPT UTAMA & KONEKSI GOOGLE SHEETS ==================== -->
+  <!-- ==================== SCRIPT UTAMA (GITHUB PAGES + APPS SCRIPT) ==================== -->
   <script>
     // =========================================================================
-    // TEMPEL URL WEB APP APPS SCRIPT ANDA DI BARIS INI (BERAKHIRAN /exec)
+    // WAJIB DIISI SEBELUM UPLOAD KE GITHUB:
+    // Ganti teks di dalam tanda kutip dengan URL Web App (/exec) Apps Script Anda
+    // Contoh: "https://script.google.com/macros/s/AKfycbx.../exec"
     // =========================================================================
-    const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbxScV9e6Oq-jA5PCCIvHYTGJiVNBOcdUhBBcgq3VeZhC1HtmLX1mehS_CCmvGe04cAN/exec";
+    const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbzBhmQ5GNLSkiGHZmjkov-KL2LhqLTcbgVO1Ai43JNvQDZmcuP_WEpkzBHeuN5W43rW/exec";
 
-    // Data cadangan (tampil instan sambil menunggu data terbaru dari Google Sheets)
+    // Data awal sementara (tampil cepat sebelum data Google Sheets selesai dimuat)
     const DATA_SEKOLAH = {
       nama: "SDN KALIBELO",
       wilayah: "Kec. Gampengrejo, Kab. Kediri",
@@ -476,90 +487,62 @@
         foto: "https://ui-avatars.com/api/?name=M+Yatim&background=1e3a8a&color=ffffff&size=400",
         sambutan: [
           "Assalamu'alaikum Warahmatullahi Wabarakatuh. Salam sejahtera bagi kita semua.",
-          "Puji syukur kehadirat Allah SWT, website resmi SDN Kalibelo Kecamatan Gampengrejo Kabupaten Kediri hadir sebagai sarana informasi dan komunikasi bagi peserta didik, orang tua, alumni, serta masyarakat luas.",
-          "Kami terus berkomitmen menghadirkan pembelajaran yang mendalam, menyenangkan, serta menumbuhkan karakter profil pelajar Pancasila."
+          "Puji syukur kehadirat Allah SWT, website resmi SDN Kalibelo Kecamatan Gampengrejo Kabupaten Kediri hadir sebagai sarana informasi dan komunikasi bagi peserta didik, orang tua, alumni, serta masyarakat luas."
         ]
       },
       identitas: [
         { label: "Nama Sekolah", nilai: "SD Negeri Kalibelo" },
-        { label: "NPSN", nilai: "20512141 (Sesuaikan NPSN)" },
-        { label: "Status / Akreditasi", nilai: "Negeri / Terakreditasi A" },
         { label: "Alamat", nilai: "Jl. Sadibei No. 1, Kalibelo" },
-        { label: "Kecamatan / Kabupaten", nilai: "Gampengrejo / Kab. Kediri" },
-        { label: "Kurikulum", nilai: "Kurikulum Merdeka" }
+        { label: "Kecamatan / Kabupaten", nilai: "Gampengrejo / Kab. Kediri" }
       ],
       visi: "“Terwujudnya peserta didik yang beriman, bertakwa, berakhlak mulia, cerdas, terampil, mandiri, berprestasi, dan berwawasan lingkungan.”",
       misi: [
-        "Menanamkan nilai-nilai keimanan, ketakwaan, dan budi pekerti luhur dalam kehidupan sehari-hari.",
-        "Melaksanakan pembelajaran yang aktif, kreatif, mendalam, dan menyenangkan berbasis Kurikulum Merdeka.",
-        "Mengembangkan potensi akademik dan non-akademik siswa melalui kegiatan ekstrakurikuler dan pembinaan prestasi.",
-        "Membiasakan budaya hidup bersih, sehat, disiplin, serta peduli terhadap lingkungan sekolah dan masyarakat.",
-        "Membangun kerja sama yang harmonis antara sekolah, orang tua, komite sekolah, dan masyarakat."
+        "Menanamkan nilai-nilai keimanan, ketakwaan, dan budi pekerti luhur.",
+        "Melaksanakan pembelajaran aktif, kreatif, mendalam, dan menyenangkan."
       ],
-      guru: [
-        { nama: "M. Yatim, S.Pd., M.MPd.", jabatan: "Kepala Sekolah", foto: "https://ui-avatars.com/api/?name=M+Yatim&background=1e40af&color=fff&size=300" },
-        { nama: "Nama Guru Kelas 1, S.Pd.", jabatan: "Guru Kelas I", foto: "https://ui-avatars.com/api/?name=Guru+1&background=0f766e&color=fff&size=300" },
-        { nama: "Nama Guru Kelas 2, S.Pd.", jabatan: "Guru Kelas II", foto: "https://ui-avatars.com/api/?name=Guru+2&background=0369a1&color=fff&size=300" },
-        { nama: "Nama Guru Kelas 3, S.Pd.", jabatan: "Guru Kelas III", foto: "https://ui-avatars.com/api/?name=Guru+3&background=4338ca&color=fff&size=300" }
-      ],
-      kegiatan: [
-        {
-          judul: "Kegiatan Upacara Bendera & Pembinaan Karakter Siswa",
-          tanggal: "12 Januari 2026",
-          kategori: "Kegiatan Rutin",
-          gambar: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80",
-          ringkasan: "Seluruh siswa dan guru SDN Kalibelo melaksanakan upacara bendera dengan khidmat sebagai wujud penanaman kedisiplinan.",
-          isi: [
-            "SDN Kalibelo rutin melaksanakan upacara bendera setiap hari Senin pagi di halaman sekolah dengan petugas upacara bergilir dari siswa kelas atas.",
-            "Dalam amanatnya, Kepala Sekolah berpesan agar seluruh siswa menjaga kedisiplinan, rajin belajar, saling menghormati, serta menjaga kebersihan lingkungan kelas dan halaman sekolah."
-          ]
-        }
-      ],
-      ekskul: [
-        { nama: "Pramuka", jadwal: "Jumat, 14.00 - 15.30 WIB", ikon: "compass", deskripsi: "Membentuk kemandirian, kepemimpinan, kedisiplinan, dan kerja sama tim bagi seluruh peserta didik." },
-        { nama: "Olahraga & Atletik", jadwal: "Rabu, 14.00 - 15.30 WIB", ikon: "dumbbell", deskripsi: "Mengembangkan kebugaran jasmani, sportivitas, serta pembinaan bakat olahraga untuk ajang O2SN." },
-        { nama: "Seni Tari & Musik", jadwal: "Kamis, 14.00 - 15.30 WIB", ikon: "music", deskripsi: "Melestarikan seni budaya daerah sekaligus menumbuhkan rasa percaya diri siswa di atas panggung." }
-      ],
-      prestasi: [
-        { judul: "Juara 1 Lomba Pramuka Penggalang", tingkat: "Tingkat Kecamatan Gampengrejo", tahun: "2025", kategori: "Non-Akademik" },
-        { judul: "Juara 2 OSN Matematika SD", tingkat: "Tingkat Kecamatan Gampengrejo", tahun: "2025", kategori: "Akademik" }
-      ],
+      guru: [],
+      kegiatan: [],
+      ekskul: [],
+      prestasi: [],
       ppdb: {
         tahunAjaran: "Tahun Ajaran 2026 / 2027",
-        deskripsi: "Mari bergabung bersama keluarga besar SDN Kalibelo. Pendaftaran mudah, transparan, dan tidak dipungut biaya (GRATIS).",
-        syarat: [
-          "Berusia minimal 6 tahun pada tanggal 1 Juli tahun berjalan.",
-          "Fotokopi Akta Kelahiran (2 lembar).",
-          "Fotokopi Kartu Keluarga / KK (2 lembar).",
-          "Fotokopi KTP Orang Tua / Wali."
-        ],
-        jadwal: [
-          { tahap: "Pendaftaran Online / Offline", waktu: "Mei – Juni 2026" },
-          { tahap: "Verifikasi Berkas di Sekolah", waktu: "Senin – Sabtu, 08.00 – 12.00 WIB" },
-          { tahap: "Pengumuman Hasil Seleksi", waktu: "Akhir Juni 2026" },
-          { tahap: "Daftar Ulang & MPLS", waktu: "Juli 2026" }
-        ],
-        linkForm: "https://forms.google.com/",
-        waPanitia: "6281234567890"
+        deskripsi: "Pendaftaran mudah, transparan, dan tidak dipungut biaya (GRATIS).",
+        syarat: [],
+        jadwal: [],
+        linkForm: "#",
+        waPanitia: ""
       },
       kontak: {
-        teleponTampil: "0812-3456-7890",
-        teleponLink: "https://wa.me/6281234567890",
+        teleponTampil: "",
+        teleponLink: "#",
         email: "sdnegerikalibelo@gmail.com",
-        jamLayanan: "Senin – Kamis: 07.00 – 13.00 WIB | Jumat – Sabtu: 07.00 – 11.30 WIB",
-        linkMaps: "https://maps.google.com/?q=SDN+Kalibelo+Jl.+Sadibei+No.+1+Kalibelo+Gampengrejo+Kediri",
+        jamLayanan: "",
+        linkMaps: "#",
         embedMaps: "https://maps.google.com/maps?q=SDN%20Kalibelo%20Gampengrejo%20Kediri&t=&z=16&ie=UTF8&iwloc=&output=embed",
-        sosmed: [
-          { nama: "YouTube", ikon: "youtube", link: "https://youtube.com/" },
-          { nama: "Instagram", ikon: "instagram", link: "https://instagram.com/" },
-          { nama: "Facebook", ikon: "facebook", link: "https://facebook.com/" }
-        ]
+        sosmed: []
       }
     };
 
+    // ==================== PENGATURAN TOMBOL LOGIN ADMIN ====================
+    function siapkanLinkAdmin() {
+      const btnAdmin = document.getElementById("link-admin-footer");
+      if (!btnAdmin) return;
+
+      const urlValid = URL_APPS_SCRIPT && !URL_APPS_SCRIPT.includes("PASTE_URL");
+      if (urlValid) {
+        const cleanBase = URL_APPS_SCRIPT.split("?")[0];
+        btnAdmin.href = cleanBase + "?page=admin";
+      } else {
+        btnAdmin.href = "#";
+        btnAdmin.addEventListener("click", function(e) {
+          e.preventDefault();
+          alert("URL_APPS_SCRIPT belum diisi. Silakan tempel URL Web App (/exec) pada baris URL_APPS_SCRIPT di file index.html.");
+        });
+      }
+    }
+
     // ==================== RENDER KONTEN OTOMATIS ====================
     function renderWebsite() {
-      // Header & Hero
       document.getElementById("nav-logo").src = DATA_SEKOLAH.logo || "";
       document.getElementById("nav-nama").textContent = DATA_SEKOLAH.nama || "SDN KALIBELO";
       document.getElementById("nav-wilayah").textContent = DATA_SEKOLAH.wilayah || "";
@@ -579,7 +562,6 @@
         </div>
       `).join("");
 
-      // Profil & Sambutan
       const kepsek = DATA_SEKOLAH.kepalaSekolah || {};
       document.getElementById("kepsek-foto").src = kepsek.foto || "";
       document.getElementById("kepsek-nama").textContent = kepsek.nama || "";
@@ -593,7 +575,6 @@
         </div>
       `).join("");
 
-      // Visi & Misi
       document.getElementById("teks-visi").textContent = DATA_SEKOLAH.visi || "";
       document.getElementById("daftar-misi").innerHTML = (DATA_SEKOLAH.misi || []).map((m, i) => `
         <li class="flex items-start gap-3">
@@ -602,7 +583,6 @@
         </li>
       `).join("");
 
-      // Guru & Tendik
       document.getElementById("grid-guru").innerHTML = (DATA_SEKOLAH.guru || []).map(g => `
         <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-200 hover:shadow-md hover:-translate-y-0.5 transition group">
           <div class="aspect-square overflow-hidden bg-slate-200">
@@ -615,7 +595,6 @@
         </div>
       `).join("");
 
-      // Berita Kegiatan
       document.getElementById("grid-kegiatan").innerHTML = (DATA_SEKOLAH.kegiatan || []).map((b, idx) => `
         <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col">
           <div class="aspect-video overflow-hidden bg-slate-200 relative">
@@ -639,7 +618,6 @@
         </article>
       `).join("");
 
-      // Ekstrakurikuler
       document.getElementById("grid-ekskul").innerHTML = (DATA_SEKOLAH.ekskul || []).map(e => `
         <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 hover:border-primary-300 hover:bg-primary-50/40 transition">
           <div class="w-12 h-12 rounded-xl bg-primary-100 text-primary-700 flex items-center justify-center mb-4">
@@ -654,7 +632,6 @@
         </div>
       `).join("");
 
-      // Prestasi
       document.getElementById("grid-prestasi").innerHTML = (DATA_SEKOLAH.prestasi || []).map(p => `
         <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm flex items-start gap-4">
           <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
@@ -670,7 +647,6 @@
         </div>
       `).join("");
 
-      // PPDB
       const ppdb = DATA_SEKOLAH.ppdb || {};
       document.getElementById("ppdb-tahun").textContent = ppdb.tahunAjaran || "";
       document.getElementById("ppdb-deskripsi").textContent = ppdb.deskripsi || "";
@@ -690,7 +666,6 @@
       document.getElementById("ppdb-btn-wa").href =
         `https://wa.me/${ppdb.waPanitia || ""}?text=${encodeURIComponent("Halo Panitia PPDB SDN Kalibelo, saya ingin menanyakan informasi pendaftaran siswa baru.")}`;
 
-      // Kontak
       const kontak = DATA_SEKOLAH.kontak || {};
       document.getElementById("kontak-alamat").textContent = DATA_SEKOLAH.alamat || "";
       const telEl = document.getElementById("kontak-telepon");
@@ -705,7 +680,6 @@
         document.getElementById("kontak-maps-iframe").src = kontak.embedMaps;
       }
 
-      // Footer
       document.getElementById("footer-logo").src = DATA_SEKOLAH.logo || "";
       document.getElementById("footer-nama").textContent = DATA_SEKOLAH.nama || "SDN KALIBELO";
       document.getElementById("footer-copy-nama").textContent = DATA_SEKOLAH.nama || "SDN Kalibelo";
@@ -750,7 +724,6 @@
       link.addEventListener("click", tutupMenuHP);
     });
 
-    // Modal Detail Berita
     const modalBerita = document.getElementById("modal-berita");
     window.bukaModalBerita = function(idx) {
       const b = (DATA_SEKOLAH.kegiatan || [])[idx];
@@ -776,7 +749,6 @@
       if (e.target === modalBerita) tutupModalBerita();
     });
 
-    // Tombol Kembali ke Atas
     const btnTop = document.getElementById("btn-top");
     window.addEventListener("scroll", () => {
       if (window.scrollY > 400) {
@@ -788,28 +760,50 @@
       }
     });
 
-    // ==================== AMBIL DATA DARI GOOGLE SHEETS ====================
-    async function muatDataDariSheets() {
-      const cache = localStorage.getItem("cache_sdn_kalibelo");
-      if (cache) {
-        try {
-          Object.assign(DATA_SEKOLAH, JSON.parse(cache));
-        } catch (e) {}
-      }
-      renderWebsite();
+    // ==================== DUAL-MODE LOADER ====================
+    function simpanCache(data) {
+      try { localStorage.setItem("cache_sdn_kalibelo", JSON.stringify(data)); } catch (e) {}
+    }
 
-      if (!URL_APPS_SCRIPT || URL_APPS_SCRIPT.includes("PASTE_URL")) return;
+    async function muatDataDariSheets() {
+      siapkanLinkAdmin();
 
       try {
-        const res = await fetch(URL_APPS_SCRIPT);
+        const cache = localStorage.getItem("cache_sdn_kalibelo");
+        if (cache) Object.assign(DATA_SEKOLAH, JSON.parse(cache));
+      } catch (e) {}
+      renderWebsite();
+
+      // MODE 1: Berjalan langsung di Google Apps Script
+      if (typeof google !== "undefined" && google.script && google.script.run) {
+        google.script.run
+          .withSuccessHandler(function(dataBaru) {
+            if (dataBaru) {
+              Object.assign(DATA_SEKOLAH, dataBaru);
+              simpanCache(dataBaru);
+              renderWebsite();
+            }
+          })
+          .withFailureHandler(function(err) {
+            console.warn("Gagal memuat data dari Apps Script:", err);
+          })
+          .getDataSekolah();
+        return;
+      }
+
+      // MODE 2: Berjalan di GitHub Pages (otomatis memanggil ?mode=api)
+      if (!URL_APPS_SCRIPT || URL_APPS_SCRIPT.includes("PASTE_URL")) return;
+      try {
+        const cleanBase = URL_APPS_SCRIPT.split("?")[0];
+        const res = await fetch(cleanBase + "?mode=api");
         const json = await res.json();
         if (json.status === "ok" && json.data) {
           Object.assign(DATA_SEKOLAH, json.data);
-          localStorage.setItem("cache_sdn_kalibelo", JSON.stringify(json.data));
+          simpanCache(json.data);
           renderWebsite();
         }
       } catch (err) {
-        console.warn("Gagal mengambil data terbaru dari Google Sheets, menampilkan data tersimpan.", err);
+        console.warn("Gagal mengambil data dari API Sheets:", err);
       }
     }
 
